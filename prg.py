@@ -4,6 +4,7 @@ import random
 app = wx.App()
 
 frame = wx.Frame(None, title="Rock Paper Scissors", size=(360, 430))
+frame.SetBackgroundColour("light blue")
 panel = wx.Panel(frame)
 
 choices = ["rock", "paper", "scissors"]
@@ -81,12 +82,23 @@ def play(user_choice):
             msg = "🤝 It's a tie overall!"
         wx.MessageBox(msg, "Game Over")
 
+
 start_btn = wx.Button(panel, label="Start Game")
+start_btn.SetBackgroundColour(wx.Colour(220, 0, 0))
+font = start_btn.GetFont()
+font.SetWeight(wx.FONTWEIGHT_BOLD)
+start_btn.SetFont(font)
 start_btn.Bind(wx.EVT_BUTTON, start_game)
+
 
 rock_btn = wx.Button(panel, label="🪨 Rock")
 paper_btn = wx.Button(panel, label="📄 Paper")
 scissors_btn = wx.Button(panel, label="✂️ Scissors")
+
+pink = wx.Colour(255, 182, 193)  # Light pink
+rock_btn.SetBackgroundColour(pink)
+paper_btn.SetBackgroundColour(pink)
+scissors_btn.SetBackgroundColour(pink)
 
 rock_btn.Bind(wx.EVT_BUTTON, lambda e: play("rock"))
 paper_btn.Bind(wx.EVT_BUTTON, lambda e: play("paper"))
